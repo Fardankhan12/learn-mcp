@@ -121,3 +121,7 @@ after deletion. Typecheck passes, tests 3/3 pass.
   handler from step 02 had to become one handler per isolate.
 - What I will learn next on my own: authorization with Better
   Auth and D1 (step 04), so notes become per-user.
+
+## Evidence
+- claude.png: Claude connected to Stockroom Step 03, listed and summarized the Karachi Foods note (2027-01-01 PKT).
+- chatgpt.png: ChatGPT connected to Stockroom Step 03, listed 1 note and summarized it (2027-01-01 PKT).
