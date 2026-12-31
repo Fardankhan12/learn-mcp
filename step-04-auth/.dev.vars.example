@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# Generate a fresh secret, e.g. `openssl rand -base64 32`.
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
+# Local origin; the deployed Worker uses the value in cloudflare.config.ts.
+BETTER_AUTH_URL=http://localhost:5173
