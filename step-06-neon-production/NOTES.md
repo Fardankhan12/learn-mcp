@@ -130,3 +130,8 @@ Practice: (write answers here before opening the answer key)
 
 TODO (your own words): what you learned / what was hard and how
 you got past it / what you will learn next on your own.
+
+## Evidence (2027-01-01)
+- claude.png: Claude connector, first 5 orders + sales summary by month.
+- chatgpt.png: ChatGPT connector, first 5 orders + monthly summary.
+- Org seeded under RLS tenant setting (102 orders, 12 customers) before screenshots.
