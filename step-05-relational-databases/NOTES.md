@@ -72,3 +72,8 @@ erDiagram
 ## Reflection
 
 <!-- TODO (Fardan, in your own words — three lines) -->
+
+## Evidence (2027-01-01)
+- claude.png: Claude connector, schema (12 customers, 102 orders, 202 order items) + monthly_revenue.
+- chatgpt.png: ChatGPT connector, same schema and revenue.
+- Org seeded from demo year (102 orders, 12 customers) before screenshots.
