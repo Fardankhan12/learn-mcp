@@ -132,3 +132,8 @@ Practice: (write answers here before opening the answer key)
 
 TODO (Fardan, your own words): what you learned / what was hard
 and how you got past it / what you will learn next on your own.
+
+## Evidence (2027-01-01)
+- claude.png: Claude connector, companies list (owner, shared tier) + company settings.
+- chatgpt.png: ChatGPT connector, companies + settings.
+- Org seeded (102 orders, 12 customers) before screenshots.
