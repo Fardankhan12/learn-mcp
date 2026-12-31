@@ -52,8 +52,10 @@ endpoint, and check the unknown-id error tells the model to call
 - Live check: `tools/list` returns the four notes tools with
   schemas and annotations; `create_note` saved a Karachi Foods
   note to KV and returned it as structured content.
-- `claude.png` / `chatgpt.png` — tool-selection screenshots in
-  Claude and ChatGPT (added with the evidence commit).
+- `claude.jpg` — Claude screenshot (1 Jan 2027): created Karachi
+  Foods call note 1463e771 and listed 2 notes.
+- `chatgpt.jpg` — ChatGPT screenshot (1 Jan 2027): listed the
+  same 2 Karachi Foods notes via the connector.
 
 Selection prompts to try, without naming any tool:
 
