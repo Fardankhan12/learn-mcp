@@ -33,17 +33,12 @@ export const SCOPES = [
 	"members:read",
 ] as const;
 
-// What a client gets by default at registration / first consent: the
-// everyday notes scopes. members:read is admin-only work, so it is
-// left out and asked for later (step-up) when a tool needs it.
-export const DEFAULT_SCOPES = [
-	"openid",
-	"profile",
-	"email",
-	"offline_access",
-	"notes:read",
-	"notes:write",
-];
+// ChatGPT requests every scope in the protected-resource metadata at
+// connect time; if registration defaults omit one (members:read), its
+// authorize request fails with "Requested scopes are not allowed for
+// connector". Register clients with the full scope set; consent still
+// shows the user exactly what is being granted.
+export const DEFAULT_SCOPES = [...SCOPES];
 
 export function resourceUrl(env: Pick<Env, "BETTER_AUTH_URL">): string {
 	return `${env.BETTER_AUTH_URL.replace(/\/$/, "")}/mcp`;
@@ -148,8 +143,7 @@ export function authOptions(
 				allowUnauthenticatedClientRegistration: true,
 				clientRegistrationDefaultApplicationType: "infer",
 				clientRegistrationDefaultScopes: DEFAULT_SCOPES,
-				// Registrable but not granted by default: step-up only.
-				clientRegistrationAllowedScopes: ["members:read"],
+				clientRegistrationAllowedScopes: [...SCOPES],
 				postLogin: {
 					page: "/select-organization",
 					shouldRedirect: async ({ user, session, isContinuation }) => {

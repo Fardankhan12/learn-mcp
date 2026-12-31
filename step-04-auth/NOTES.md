@@ -12,8 +12,15 @@ to a company with a role, and each user sees only their own notes.
    `WWW-Authenticate` header pointing at
    `/.well-known/oauth-protected-resource/mcp`, which names the
    authorization server (`/api/auth`) and the resource the token must
-   be bound to. The 401 challenge advertises only the everyday scopes
-   `notes:read notes:write`.
+   be bound to. The 401 challenge advertises
+   `notes:read notes:write members:read offline_access` — every
+   scope in the protected-resource metadata. (Fix 2027-01-01:
+   ChatGPT requested `members:read` at connect time while dynamic
+   registration defaults omitted it, so reconnect failed with
+   "Requested scopes are not allowed for connector". Registration
+   defaults now grant the full scope set; consent still shows the
+   user exactly what is granted. Existing connectors registered
+   before the fix must be deleted and re-added.)
 2. The client discovers the authorization server from
    `/.well-known/oauth-authorization-server`, identifies itself —
    **Client ID Metadata Document** first (ChatGPT uses
@@ -158,10 +165,10 @@ owner lists company members, a plain member of the same company gets
   `tools/list` (incl. `list_company_members`), `create_note`
   (Karachi Foods), `list_notes`, `list_company_members` (owner) all
   returned 200 with the expected data.
-- Still pending (needs the logged-in browser): signing in and using
-  my own notes in **claude.ai / Claude Desktop** and **ChatGPT**, and
-  the `claude.png` / `chatgpt.png` screenshots. They will be added
-  with the evidence commit before tagging `step-04-done`.
+- Signed-in evidence 2027-01-01 (phone): `claude.jpg` — Claude
+  created Karachi Foods order note b9b07e8a, listed notes and company
+  members (owner). `chatgpt.jpg` — after the scope fix and
+  re-adding the connector, ChatGPT listed the same note and member.
 
 ## Defence
 

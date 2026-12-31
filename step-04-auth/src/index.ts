@@ -103,8 +103,9 @@ async function handleMcp(request: Request, env: Env, ctx: ExecutionContext): Pro
 		},
 		{
 			resource: resourceUrl(env),
-			// First consent asks for the everyday notes scopes only.
-			challengeScopes: ["notes:read", "notes:write"],
+			// Challenge scopes must cover every scope in the PRM metadata,
+			// or ChatGPT rejects the connector on reconnect.
+			challengeScopes: ["notes:read", "notes:write", "members:read", "offline_access"],
 		},
 	);
 	return protectedHandler(request);
