@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# Generate a fresh secret, e.g. `openssl rand -base64 32`.
+BETTER_AUTH_SECRET=replace-with-a-fresh-random-secret
+# Local origin; the deployed Worker uses the value in cloudflare.config.ts.
+BETTER_AUTH_URL=http://localhost:5173
+# Neon connection string for the step-05 branch (contains the database
+# password). Local scripts and the local Worker read it from here;
+# the deployed Worker gets it as a secret:
+#   cf workers secrets update DATABASE_URL --worker learn-mcp-step-05
+DATABASE_URL=postgresql://user:password@host/database?sslmode=require
