@@ -1,0 +1,15 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# Generate a fresh secret, e.g. `openssl rand -base64 32`.
+BETTER_AUTH_SECRET=replace-with-a-fresh-random-secret
+# Local origin; the deployed Worker uses the value in cloudflare.config.ts.
+BETTER_AUTH_URL=http://localhost:5173
+# OWNER connection string for the Neon step-06 branch (contains the
+# database password). Local scripts (db:migrate, db:seed) and the
+# local Worker read it from here. The deployed Worker should NOT
+# hold it: it reaches Neon as stockroom_connector through the
+# HYPERDRIVE binding, whose id is passed at deploy time:
+#   HYPERDRIVE_ID=<id> STEP06_D1_ID=<id> npm run deploy
+# Until Hyperdrive exists, DATABASE_URL may be set as a Worker
+# secret as a temporary fallback, then deleted:
+#   cf workers secrets update DATABASE_URL --worker learn-mcp-step-06
+DATABASE_URL=replace-with-owner-connection-string
